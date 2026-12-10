@@ -7,7 +7,11 @@ process DOWNLOAD_DATA {
     script:
     """
     # Download the whitelist file
-    wget -O bc_whitelist.txt.gz ${params.bc_whitelist}
+    if [[ "${params.bc_whitelist}" == http://* || "${params.bc_whitelist}" == https://* ]]; then
+        wget -O bc_whitelist.txt.gz "${params.bc_whitelist}"
+    else
+        cp "${params.bc_whitelist}" bc_whitelist.txt.gz
+    fi
 
     # Unzip the whitelist file
     gunzip bc_whitelist.txt.gz

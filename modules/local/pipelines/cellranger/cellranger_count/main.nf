@@ -24,10 +24,21 @@ process CR_PIPELINE {
     echo "Sample ID: ${meta}"
     echo "Reference directory: ${cr_reference_dir}"
 
+    mkdir -p cellranger_fastqs
+
+    ln -sf "\$(pwd)/${fastq_BC_UMI}" \
+        "cellranger_fastqs/${meta.id}_S1_L001_R1_001.fastq.gz"
+
+    ln -sf "\$(pwd)/${fastq_cDNA}" \
+        "cellranger_fastqs/${meta.id}_S1_L001_R2_001.fastq.gz"
+
+    echo "Cell Ranger FASTQ files:"
+    ls -lh cellranger_fastqs
+
     cellranger count \\
         --id=${meta.id}_count \\
         --transcriptome=${cr_reference_dir} \\
-        --fastqs=. \\
+        --fastqs=cellranger_fastqs \\
         --sample=${meta.id} \\
         --chemistry=auto \\
         --create-bam true

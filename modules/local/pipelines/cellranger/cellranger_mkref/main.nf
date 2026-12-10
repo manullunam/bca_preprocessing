@@ -6,7 +6,7 @@ process CR_PIPELINE_MKREF {
     container "quay.io/nf-core/cellranger:9.0.1"
 
     output:
-    path "*"
+    path "cellranger_ref"
 
     script:
     // Exit if running this module with -profile conda / -profile mamba  TODO: add condition that singularity is not available
